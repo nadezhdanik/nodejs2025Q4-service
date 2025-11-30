@@ -3,4 +3,9 @@ export const db = {
   tracks: [],
   artists: [],
   albums: [],
+  favorites: {
+    artists: [],
+    albums: [],
+    tracks: [],
+  },
 };
