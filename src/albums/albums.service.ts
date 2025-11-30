@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { db } from 'src/data/store';
 import { CreateAlbumDto } from './dto/create-album.dto';
 import { AlbumEntity } from './entities/album.enity';
+import { UpdateAlbumDto } from './dto/update-album.dto';
 
 @Injectable()
 export class AlbumsService {
@@ -34,5 +35,38 @@ export class AlbumsService {
     db.albums.push(album);
 
     return new AlbumEntity(album);
+  }
+
+  update(id: string, dto: UpdateAlbumDto): AlbumEntity {
+    const index = db.albums.findIndex((album) => album.id === id);
+    if (index === -1) {
+      throw new NotFoundException(`Album not found`);
+    }
+
+    const album = db.albums[index];
+
+    const updatedAlbum = {
+      ...album,
+      ...dto,
+    };
+
+    db.albums[index] = updatedAlbum;
+
+    return new AlbumEntity(updatedAlbum);
+  }
+
+  delete(id: string): void {
+    const index = db.albums.findIndex((album) => album.id === id);
+    if (index === -1) {
+      throw new NotFoundException(`Album not found`);
+    }
+
+    db.albums.splice(index, 1);
+
+    db.tracks.forEach((track) => {
+      if (track.albumId === id) {
+        track.albumId = null;
+      }
+    });
   }
 }
