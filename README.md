@@ -1,5 +1,7 @@
 # Home Library Service
 
+A NestJS-based music library backend supporting users, tracks, albums, artists, and favorites.
+
 ## Prerequisites
 
 - Git - [Download & Install Git](https://git-scm.com/downloads).
@@ -8,7 +10,9 @@
 ## Downloading
 
 ```
-git clone {repository URL}
+git clone <repository URL>
+cd <repository-folder>
+
 ```
 
 ## Installing NPM modules
@@ -16,6 +20,17 @@ git clone {repository URL}
 ```
 npm install
 ```
+
+## Environment Variables
+
+Create a .env file in the root directory to configure the app. Example:
+
+```
+PORT=4000
+
+```
+
+- PORT — the port where the application will run (default is 4000)
 
 ## Running application
 
@@ -70,3 +85,13 @@ npm run format
 Press <kbd>F5</kbd> to debug.
 
 For more information, visit: https://code.visualstudio.com/docs/editor/debugging
+
+### Notes
+
+- All IDs are UUID v4.
+
+- Passwords are never returned in responses.
+
+- Favorites endpoints return full entity objects, not just IDs.
+
+- OpenAPI docs are available at /doc.
