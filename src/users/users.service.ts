@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { db } from 'src/data/store';
 import { randomUUID } from 'node:crypto';
@@ -8,6 +8,16 @@ import { UserEntity } from './entities/user.entity';
 export class UsersService {
   findAll() {
     return db.users.map((user) => new UserEntity(user));
+  }
+
+  findById(id: string) {
+    const user = db.users.find((user) => user.id === id);
+
+    if (!user) {
+      throw new NotFoundException(`User not found`);
+    }
+
+    return new UserEntity(user);
   }
 
   createUser(dto: CreateUserDto) {
