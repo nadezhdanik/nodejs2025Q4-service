@@ -1,8 +1,13 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { db } from 'src/data/store';
 import { randomUUID } from 'node:crypto';
 import { UserEntity } from './entities/user.entity';
+import { UpdatePasswordDto } from './dto/update-password.dto';
 
 @Injectable()
 export class UsersService {
@@ -37,5 +42,31 @@ export class UsersService {
     db.users.push(user);
 
     return new UserEntity(user);
+  }
+
+  updatePassword(id: string, dto: UpdatePasswordDto) {
+    const { oldPassword, newPassword } = dto;
+    const index = db.users.findIndex((user) => user.id === id);
+
+    if (index === -1) {
+      throw new NotFoundException('User not found');
+    }
+
+    const user = db.users[index];
+
+    if (user.password !== oldPassword) {
+      throw new ForbiddenException('Old password is incorrect');
+    }
+
+    const updatedUser = {
+      ...user,
+      password: newPassword,
+      version: user.version + 1,
+      updatedAt: Date.now(),
+    };
+
+    db.users[index] = updatedUser;
+
+    return new UserEntity(updatedUser);
   }
 }
