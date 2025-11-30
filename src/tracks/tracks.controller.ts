@@ -1,7 +1,10 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
   ParseUUIDPipe,
   Post,
@@ -26,5 +29,11 @@ export class TracksController {
   @Post()
   createTrack(@Body() dto: CreateTrackDto) {
     return this.tracksService.createTrack(dto);
+  }
+
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  deleteTrack(@Param('id', new ParseUUIDPipe({ version: '4' })) id: string) {
+    this.tracksService.deleteTrack(id);
   }
 }

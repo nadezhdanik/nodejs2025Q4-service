@@ -35,4 +35,12 @@ export class TracksService {
     db.tracks.push(track);
     return new TrackEntity(track);
   }
+
+  deleteTrack(id: string): void {
+    const index = db.tracks.findIndex((track) => track.id === id);
+    if (index === -1) {
+      throw new NotFoundException(`Track not found`);
+    }
+    db.tracks.splice(index, 1);
+  }
 }
