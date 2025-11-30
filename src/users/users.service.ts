@@ -69,4 +69,14 @@ export class UsersService {
 
     return new UserEntity(updatedUser);
   }
+
+  deleteUser(id: string) {
+    const index = db.users.findIndex((user) => user.id === id);
+
+    if (index === -1) {
+      throw new NotFoundException(`User not found`);
+    }
+
+    db.users.splice(index, 1);
+  }
 }

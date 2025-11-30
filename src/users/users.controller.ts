@@ -1,7 +1,9 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
   Param,
   ParseUUIDPipe,
   Post,
@@ -37,5 +39,11 @@ export class UsersController {
     dto: UpdatePasswordDto,
   ) {
     return this.usersService.updatePassword(id, dto);
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  deleteUser(@Param('id', new ParseUUIDPipe({ version: '4' })) id: string) {
+    return this.usersService.deleteUser(id);
   }
 }
