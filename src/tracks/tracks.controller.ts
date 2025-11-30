@@ -8,9 +8,11 @@ import {
   Param,
   ParseUUIDPipe,
   Post,
+  Put,
 } from '@nestjs/common';
 import { TracksService } from './tracks.service';
 import { CreateTrackDto } from './dto/create-track.dto';
+import { UpdateTrackDto } from './dto/update-track.dto';
 
 @Controller('track')
 export class TracksController {
@@ -29,6 +31,14 @@ export class TracksController {
   @Post()
   createTrack(@Body() dto: CreateTrackDto) {
     return this.tracksService.createTrack(dto);
+  }
+
+  @Put(':id')
+  update(
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+    @Body() dto: UpdateTrackDto,
+  ) {
+    return this.tracksService.updateTrack(id, dto);
   }
 
   @Delete(':id')

@@ -3,6 +3,7 @@ import { db } from 'src/data/store';
 import { TrackEntity } from './entities/track.entity';
 import { CreateTrackDto } from './dto/create-track.dto';
 import { randomUUID } from 'node:crypto';
+import { UpdateTrackDto } from './dto/update-track.dto';
 
 @Injectable()
 export class TracksService {
@@ -34,6 +35,26 @@ export class TracksService {
 
     db.tracks.push(track);
     return new TrackEntity(track);
+  }
+
+  updateTrack(id: string, dto: UpdateTrackDto): TrackEntity {
+    const index = db.tracks.findIndex((track) => track.id === id);
+
+    if (index === -1) {
+      throw new NotFoundException(`Track not found`);
+    }
+
+    const track = db.tracks[index];
+
+    const updatedTrack = {
+      ...track,
+      ...dto,
+      updatedAt: Date.now(),
+    };
+
+    db.tracks[index] = updatedTrack;
+
+    return new TrackEntity(updatedTrack);
   }
 
   deleteTrack(id: string): void {
