@@ -1,4 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 import { AlbumEntity } from 'src/albums/entities/album.enity';
 import { ArtistEntity } from 'src/artists/entities/artist.entity';
 import { db } from 'src/data/store';
@@ -23,5 +27,35 @@ export class FavoritesService {
       .map((track) => new TrackEntity(track));
 
     return { artists, albums, tracks };
+  }
+
+  addFavorite(entityType: 'artists' | 'albums' | 'tracks', id: string) {
+    const entityDb = db[entityType];
+    const favoritesArray = db.favorites[entityType];
+
+    const exists = entityDb.some((entity) => entity.id === id);
+
+    if (!exists) {
+      throw new UnprocessableEntityException(
+        `${entityType.slice(0, -1)} doesn't exist`,
+      );
+    }
+
+    if (!favoritesArray.includes(id)) favoritesArray.push(id);
+
+    return { message: `${entityType.slice(0, -1)} added to favorites` };
+  }
+
+  removeFavorite(entityType: 'artists' | 'albums' | 'tracks', id: string) {
+    const favoritesArray = db.favorites[entityType];
+    const index = favoritesArray.indexOf(id);
+
+    if (index === -1) {
+      throw new NotFoundException(
+        `${entityType.slice(0, -1)} not found in favorites`,
+      );
+    }
+
+    favoritesArray.splice(index, 1);
   }
 }
